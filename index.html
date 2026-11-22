@@ -2,55 +2,305 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Ghost | IT Support & SysAdmin Portfolio</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohamed Roble | IT Support & Systems Administration</title>
+  <meta name="description" content="Portfolio of Mohamed Roble: IT infrastructure student building Active Directory, Windows Server and Linux labs for help desk and sysadmin roles.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
   <style>
-    body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #222; }
-    h1 { margin-bottom: 0; }
-    .subtitle { color: #666; margin-top: 4px; }
-    .project { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin: 16px 0; }
-    .project h3 { margin-top: 0; }
-    a { color: #1a5276; }
+    :root {
+      --bg: #101b2b;          /* deep server-room blue */
+      --surface: #172538;     /* raised panels */
+      --line: #26384f;        /* borders */
+      --text: #e7edf5;        /* main text */
+      --muted: #a3b2c6;       /* secondary text */
+      --accent: #6fb7e8;      /* calm steel blue for links */
+      --accent-soft: #1d3550; /* accent background */
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+    }
+
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    h1, h2, h3 {
+      font-family: "Sora", system-ui, sans-serif;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: #9fd0f2; }
+    a:focus-visible, .button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* Intro */
+    header.intro {
+      padding: 88px 0 56px;
+      border-bottom: 1px solid var(--line);
+    }
+    .intro h1 {
+      font-size: clamp(2.2rem, 6vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .intro .role {
+      margin: 12px 0 0;
+      font-family: "Sora", system-ui, sans-serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--accent);
+    }
+    .intro .about {
+      max-width: 62ch;
+      margin: 20px 0 0;
+      color: var(--muted);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .button {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+    .button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0d1826;
+    }
+    .button.primary:hover { background: #9fd0f2; color: #0d1826; }
+    .button:not(.primary):hover { border-color: var(--accent); color: var(--text); }
+
+    /* Sections */
+    section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+    section:last-of-type { border-bottom: none; }
+    section > h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    /* Featured project */
+    .featured {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .featured figure {
+      margin: 0;
+      background: #f7f8fa;
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .featured figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .featured .body { padding: 28px; }
+    .featured h3 { font-size: 1.35rem; font-weight: 600; }
+    .featured .status { margin: 6px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .featured p.summary { margin: 16px 0 0; max-width: 68ch; }
+
+    .built {
+      list-style: none;
+      padding: 0;
+      margin: 22px 0 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 28px;
+    }
+    .built li {
+      padding-left: 18px;
+      position: relative;
+      color: var(--muted);
+    }
+    .built li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.7em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .built strong { color: var(--text); font-weight: 600; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .tags li {
+      background: var(--accent-soft);
+      color: #cfe4f5;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+    .featured .actions { margin-top: 24px; }
+
+    /* Other project */
+    .project {
+      margin-top: 20px;
+      padding: 24px 28px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .project h3 { font-size: 1.15rem; font-weight: 600; }
+    .project p { margin: 10px 0 0; color: var(--muted); }
+
+    /* Skills */
+    .skills {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 14px 24px;
+      margin: 0;
+    }
+    .skills dt { font-weight: 600; }
+    .skills dd { margin: 0; color: var(--muted); }
+
+    /* Certification + contact */
+    .plain { margin: 0; color: var(--muted); }
+    .plain strong { color: var(--text); }
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      header.intro { padding: 56px 0 40px; }
+      section { padding: 44px 0; }
+      .featured .body, .project { padding: 22px; }
+      .skills { grid-template-columns: 1fr; gap: 4px; }
+      .built { grid-template-columns: 1fr; }
+      .skills dd { margin-bottom: 12px; }
+    }
   </style>
 </head>
 <body>
-  <h1>Mohamed Roble's Portfolio</h1>
-  <p class="subtitle">IT Support & System Admin — building toward Cloud/Azure Administration</p>
-  <p>
-    Second-year IT Infrastructure student (Networking & Cloud focus) with hands-on help desk experience.
-    This site documents the labs and tools I've built while working toward help desk and sysadmin roles.
-  </p>
+  <div class="wrap">
 
-  <h2>Projects</h2>
-    <div class="project">
-    <h3>Northwood Regional Health — AD Infrastructure Lab</h3>
-    <p>Simulated Active Directory infrastructure for a fictional regional healthcare organization — deployed a Windows Server 2022 domain controller for the northwood.local domain, built a department-based OU structure, and bulk-provisioned 45 users and department security groups with a PowerShell script from a CSV. GPOs reflecting HIPAA-adjacent access controls are next.</p>
-    <p><em>In progress — Phase 4 of 5 complete (VM setup, AD DS promotion, OU structure, bulk user provisioning).</em></p>
-    <p><a href="https://github.com/Ghost-coder-2025/northwood-health-lab">View on GitHub →</a></p>
+    <header class="intro">
+      <h1>Mohamed Roble</h1>
+      <p class="role">IT Support and Systems Administration</p>
+      <p class="about">
+        IT Infrastructure student at the University of Minnesota (Networking and Cloud focus)
+        with hands-on help desk experience. I build and document real lab environments to practice the work
+        help desk and sysadmin teams do every day, and I'm working toward Azure administration.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="#projects">See my projects</a>
+        <a class="button" href="mailto:roble20242025@gmail.com">Email me</a>
+        <a class="button" href="https://www.linkedin.com/in/mohamedroble1/">LinkedIn</a>
+      </div>
+    </header>
+
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <article class="featured">
+        <figure>
+          <img src="https://raw.githubusercontent.com/Ghost-coder-2025/northwood-health-lab/main/screenshots/lab-diagram.png"
+               alt="Diagram of the Northwood lab: a domain controller and a Windows 11 workstation on a home network, with staff organized into four department OUs">
+        </figure>
+        <div class="body">
+          <h3>Northwood Regional Health: Active Directory Lab</h3>
+          <p class="status">Complete. All 5 phases documented with screenshots and a troubleshooting log.</p>
+          <p class="summary">
+            I built the user account and access system for a simulated 350-person healthcare organization:
+            the server that controls every login, the staff accounts organized by department, a staff
+            workstation joined to the domain, and security rules applied automatically to every PC.
+          </p>
+          <ul class="built">
+            <li><strong>350 staff accounts</strong> created with a PowerShell script from a CSV</li>
+            <li><strong>4 departments</strong> as OUs, each with its own security group</li>
+            <li><strong>Windows 11 workstation</strong> joined to the domain</li>
+            <li><strong>Group Policy</strong> for a login banner and a clinical screen lock</li>
+          </ul>
+          <ul class="tags" aria-label="Technologies used">
+            <li>Windows Server 2022</li>
+            <li>Active Directory</li>
+            <li>DNS</li>
+            <li>Group Policy</li>
+            <li>PowerShell</li>
+            <li>Windows 11</li>
+            <li>VirtualBox</li>
+          </ul>
+          <div class="actions">
+            <a class="button primary" href="https://github.com/Ghost-coder-2025/northwood-health-lab">View the lab on GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <h3>Linux Server Deployment and Administration</h3>
+        <p>A production-style Linux server for practicing real infrastructure management: user and group management, SSH key authentication, and system monitoring. Details coming soon.</p>
+      </article>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <dt>Systems</dt>
+        <dd>Windows Server 2022, Windows 11, Active Directory, DNS, Group Policy, domain join, OU design, user and group management, VirtualBox</dd>
+        <dt>Scripting</dt>
+        <dd>PowerShell, Python, Bash</dd>
+        <dt>IT support</dt>
+        <dd>Hardware and software troubleshooting, ticket management, documentation</dd>
+        <dt>Operating systems</dt>
+        <dd>Windows, Linux, macOS</dd>
+      </dl>
+    </section>
+
+    <section id="certifications">
+      <h2>Certifications</h2>
+      <p class="plain"><strong>Microsoft Azure Administrator (AZ-104)</strong>, in progress</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p class="plain" style="margin-bottom:16px">I'm looking for help desk and IT support roles. The fastest way to reach me is email.</p>
+      <ul class="contact-list">
+        <li><a class="button primary" href="mailto:roble20242025@gmail.com">roble20242025@gmail.com</a></li>
+        <li><a class="button" href="https://github.com/Ghost-coder-2025">GitHub</a></li>
+        <li><a class="button" href="https://www.linkedin.com/in/mohamedroble1/">LinkedIn</a></li>
+      </ul>
+    </section>
+
   </div>
-
-  <div class="project">
-    <h3>Linux Server Deployment and Administration</h3>
-    <p>A production-style Linux server simulating real-world infrastructure management — user/group management, SSH key authentication, and system monitoring.</p>
-    <p><em>Details coming soon.</em></p>
-  </div>
-
-  <h2>Skills</h2>
-  <ul>
-    <li><strong>Languages/Scripting:</strong> Python, Bash</li>
-    <li><strong>Operating Systems:</strong> Linux, Windows, macOS</li>
-    <li><strong>IT Support:</strong> Hardware & Software Troubleshooting, Ticket Management Systems, Documentation</li>
-    <li><strong>Systems:</strong> Windows Server 2022, Active Directory (AD DS), DNS, OU design, user and group management, PowerShell automation, VirtualBox</li>
-  </ul>
-
-  <h2>Certifications</h2>
-  <p>Microsoft Azure Administrator (AZ-104) - In Progress</p>
-
-  <h2>Contact</h2>
-  <p>
-    Email: <a href="mailto:roble20242025@gmail.com">roble20242025@gmail.com</a> ·
-    <a href="https://github.com/Ghost-coder-2025">GitHub</a> ·
-    <a href="https://www.linkedin.com/in/mohamedroble1/">LinkedIn</a>
-  </p>
 </body>
 </html>
